@@ -1,45 +1,42 @@
 import { RESUME_DATA } from "../app/data/resume-data";
-import { MdSchool } from "react-icons/md";
+import { GraduationCap } from "lucide-react";
 
 export function Education() {
   return (
-    <section className="relative overflow-hidden py-[4rem] sm:py-[5rem] px-[1.5rem] lg:px-[3rem] max-w-[76rem] mx-auto" id="education">
+    <section
+      className="py-[4rem] sm:py-[5rem] px-[1.5rem] lg:px-[3rem] max-w-[76rem] mx-auto border-t border-[#EDEAE8]/[0.06]"
+      id="education"
+    >
       {/* Section Header */}
-      <div className="text-center mb-[3rem] animate-fade-in-up">
-        <span className="theme-badge px-[0.875rem] py-[0.3rem] rounded-full text-[0.75rem] font-semibold tracking-wider uppercase inline-block mb-[0.75rem]">
-          Academic & Certifications
+      <div className="flex flex-col items-start gap-[0.5rem] mb-[2.5rem]">
+        <span className="text-[0.8125rem] font-medium text-[#F26446]">
+          Academic & training
         </span>
-        <h2 className="section-heading">Education & Training</h2>
-        <div className="w-[3rem] h-[0.1875rem] rounded-full section-divider mx-auto mt-[0.75rem]" />
+        <h2 className="section-heading">Education</h2>
       </div>
 
-      <div className="grid gap-[1.5rem] sm:grid-cols-2 max-w-[48rem] mx-auto">
+      <div className="grid gap-[1.5rem] sm:grid-cols-2">
         {RESUME_DATA.education.map((edu) => (
           <div
             key={edu.school}
-            className="group relative glass-card px-[1.5rem] py-[2rem] pt-[2.5rem] rounded-[1rem] text-center transition-all duration-200 hover:-translate-y-0.5"
+            className="surface-card p-[1.5rem] sm:p-[1.75rem] rounded-[0.875rem] flex flex-col gap-[0.75rem]"
           >
-            {/* Icon Badge */}
-            <div className="absolute -top-[1.25rem] left-1/2 -translate-x-1/2
-              w-[2.5rem] h-[2.5rem] flex items-center justify-center rounded-full
-              stat-icon-box shadow-xl"
-            >
-              <MdSchool className="stat-icon-color text-[1.25rem]" />
-            </div>
-
-            {/* Top accent line on hover — clipped to rounded corners without clipping the icon badge */}
-            <div className="absolute top-0 inset-x-0 h-[1rem] overflow-hidden rounded-t-[1rem] pointer-events-none">
-              <div className="h-[0.125rem] w-full section-divider scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-            </div>
-
-            <div className="pt-[0.5rem]">
-              <h3 className="text-[1rem] font-semibold text-white mb-[0.5rem] group-hover:text-zinc-200 transition-colors duration-150">
-                {edu.school}
-              </h3>
-              <span className="theme-pill text-[0.75rem] font-medium px-[0.625rem] py-[0.125rem] rounded-full tabular-nums tracking-wider inline-block">
+            <div className="flex items-center justify-between gap-[0.75rem]">
+              <div className="w-[2.25rem] h-[2.25rem] rounded-[0.5rem] surface-chip flex items-center justify-center flex-shrink-0">
+                <GraduationCap className="w-[1.125rem] h-[1.125rem] text-[#B8ABA6]" strokeWidth={1.5} />
+              </div>
+              <span className="text-[0.8125rem] text-[#8C746E] tabular-nums">
                 {edu.start} – {edu.end}
               </span>
-              <p className="mt-[0.75rem] text-[0.875rem] text-zinc-300 leading-[1.6]">{edu.degree}</p>
+            </div>
+
+            <div>
+              <h3 className="text-[1.0625rem] font-semibold text-[#EDEAE8] leading-snug">
+                {edu.school}
+              </h3>
+              <p className="mt-[0.375rem] text-[0.9375rem] text-[#B8ABA6] leading-[1.55]">
+                {edu.degree}
+              </p>
             </div>
           </div>
         ))}

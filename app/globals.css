@@ -3,51 +3,28 @@
 @tailwind utilities;
 
 /* ═════════════════════════════════════════════════════════════════
-   BRAND PALETTE: LINKEDIN & VIDEO IDENTITY
-   Base: #0C0A0A / #130D0F • Coral Accent: #F26446 • Red: #D5453D
-   Orange: #D9774B • Peach: #D29B81 • Chip: #1C1C22 • Text: #EDEAE8
+   BRAND PALETTE — CALM, EXACT, WARM OBSIDIAN
+   Base: #0C0A0A • Surface: #130D0F • Chip: #1C1C22
+   Text: #EDEAE8 • Muted: #8C746E • Accent: #F26446
    ═════════════════════════════════════════════════════════════════ */
 
 :root {
   --bg-body: #0C0A0A;
   --surface: #130D0F;
   --surface-elevated: #1C1C22;
-  --radial-1: rgba(87, 47, 40, 0.28);
-  --radial-2: rgba(36, 18, 17, 0.55);
 
-  --accent-from: #D5453D;
-  --accent-to: #D9774B;
-  --accent-gradient: linear-gradient(135deg, #D5453D 0%, #F26446 55%, #D9774B 100%);
-  --accent-text-gradient: linear-gradient(135deg, #F26446 0%, #D29B81 100%);
+  --text-primary: #EDEAE8;
+  --text-secondary: #B8ABA6;
+  --text-muted: #8C746E;
 
-  --btn-gradient: linear-gradient(135deg, #D5453D 0%, #F26446 100%);
-  --btn-gradient-hover: linear-gradient(135deg, #F26446 0%, #D9774B 100%);
-  --btn-shadow: 0 4px 20px rgba(242, 100, 70, 0.26);
-  --btn-text: #FFFFFF;
+  --accent: #F26446;
+  --accent-hover: #D9774B;
 
-  --badge-bg: rgba(28, 28, 34, 0.9);
-  --badge-border: rgba(242, 100, 70, 0.35);
-  --badge-text: #D29B81;
+  --border-hairline: rgba(237, 234, 232, 0.08);
+  --border-hover: rgba(237, 234, 232, 0.18);
 
-  --pill-bg: #1C1C22;
-  --pill-border: rgba(140, 116, 110, 0.28);
-  --pill-text: #EDEAE8;
-
-  --glow-1: rgba(213, 69, 61, 0.14);
-  --glow-2: rgba(217, 119, 75, 0.10);
-
-  --photo-glow: linear-gradient(135deg, rgba(213, 69, 61, 0.32), rgba(217, 119, 75, 0.18));
-  --photo-border: linear-gradient(135deg, rgba(242, 100, 70, 0.75), rgba(217, 119, 75, 0.45), rgba(87, 47, 40, 0.25));
-
-  --card-border-hover: rgba(242, 100, 70, 0.42);
-  --card-shadow-hover: 0 8px 30px rgba(213, 69, 61, 0.12);
-
-  --stat-box-bg: rgba(87, 47, 40, 0.35);
-  --stat-box-border: rgba(242, 100, 70, 0.32);
-  --stat-box-color: #F26446;
-
-  --scrollbar-thumb: #572F28;
-  --scrollbar-thumb-hover: #F26446;
+  --scrollbar-thumb: #2A1E1C;
+  --scrollbar-thumb-hover: #8C746E;
 }
 
 @layer base {
@@ -57,12 +34,8 @@
 
   body {
     background-color: var(--bg-body);
-    color: #EDEAE8;
+    color: var(--text-primary);
     overflow-x: hidden;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, var(--radial-1), transparent),
-      radial-gradient(ellipse 60% 40% at 100% 10%, var(--radial-2), transparent);
-    transition: background-color 0.4s ease;
   }
 
   /* Scrollbar */
@@ -85,180 +58,74 @@
 }
 
 @layer utilities {
-
-  /* ── Fade In Animations ─────────────────── */
+  /* ── Single Subtle Entrance ─────────────── */
   .animate-fade-in-up {
-    animation: fadeInUp 0.7s ease forwards;
+    animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .animate-fade-in-up-delay-1 {
-    animation: fadeInUp 0.7s 0.15s ease both;
-  }
-
-  .animate-fade-in-up-delay-2 {
-    animation: fadeInUp 0.7s 0.3s ease both;
-  }
-
-  .animate-fade-in-up-delay-3 {
-    animation: fadeInUp 0.7s 0.45s ease both;
-  }
-
-  .animate-fade-in-up-delay-4 {
-    animation: fadeInUp 0.7s 0.6s ease both;
-  }
-
-  .animate-fade-in-left {
-    animation: fadeInLeft 0.75s 0.1s ease both;
-  }
-
-  .animate-fade-in-right {
-    animation: fadeInRight 0.75s 0.1s ease both;
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  /* ── Dynamic Theme Text & Dividers ───────── */
-  .gradient-text {
-    @apply bg-gradient-to-r from-white to-gray-400 text-transparent bg-clip-text;
-  }
-
-  .accent-gradient-text {
-    background-image: var(--accent-text-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
+  /* ── Section Heading ───────────────────── */
   .section-heading {
-    @apply text-3xl md:text-4xl font-extrabold text-white tracking-tight;
+    @apply text-[1.75rem] sm:text-[2rem] font-semibold text-[#EDEAE8] tracking-tight leading-[1.2];
   }
 
-  .section-divider {
-    background: var(--accent-gradient);
-    transition: background 0.4s ease;
-  }
-
-  /* ── Dynamic Buttons ────────────────────── */
+  /* ── Primary & Secondary Buttons ───────── */
   .btn-primary {
-    background: var(--btn-gradient);
-    color: var(--btn-text) !important;
-    box-shadow: var(--btn-shadow);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: var(--accent);
+    color: #0C0A0A;
     font-weight: 600;
+    transition: background-color 150ms ease, transform 150ms ease;
   }
 
   .btn-primary:hover {
-    background: var(--btn-gradient-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 8px 30px rgba(242, 100, 70, 0.3);
+    background-color: var(--accent-hover);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.99);
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#8C746E]/30 px-6 py-3 text-sm font-semibold text-[#EDEAE8]/85 hover:border-[#F26446]/50 hover:text-[#EDEAE8] hover:bg-[#1C1C22]/80 transition-all duration-300 focus:outline-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-[0.5rem] px-5 py-2.5 text-sm font-medium text-[#EDEAE8] border border-[#EDEAE8]/[0.14] bg-transparent;
+    transition: background-color 150ms ease, border-color 150ms ease;
   }
 
-  /* ── Theme Badges & Pills ───────────────── */
-  .theme-badge {
-    background-color: var(--badge-bg);
-    border: 1px solid var(--badge-border);
-    color: var(--badge-text);
-    transition: all 0.3s ease;
+  .btn-ghost:hover {
+    background-color: var(--surface-elevated);
+    border-color: var(--border-hover);
   }
 
-  .theme-pill {
-    background-color: var(--pill-bg);
-    border: 1px solid var(--pill-border);
-    color: var(--pill-text);
-    transition: all 0.3s ease;
+  /* ── Quiet Surface Cards & Chips ───────── */
+  .surface-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border-hairline);
+    transition: border-color 150ms ease, transform 150ms ease;
   }
 
-  /* ── Dynamic Glow Elements ──────────────── */
-  .glow-orb {
-    @apply absolute rounded-full blur-3xl pointer-events-none;
-    transition: background-color 0.4s ease;
+  .surface-card-interactive:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
   }
 
-  .theme-glow-orb-1 {
-    background-color: var(--glow-1);
+  .surface-chip {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-hairline);
+    color: var(--text-secondary);
   }
 
-  .theme-glow-orb-2 {
-    background-color: var(--glow-2);
-  }
-
-  .theme-photo-glow {
-    background: var(--photo-glow);
-  }
-
-  .theme-photo-border {
-    background: var(--photo-border);
-  }
-
-  /* ── Stats Strip Box ────────────────────── */
-  .stat-icon-box {
-    background-color: var(--stat-box-bg);
-    border-color: var(--stat-box-border);
-  }
-
-  .stat-icon-color {
-    color: var(--stat-box-color);
-  }
-
-  /* ── Glass Card ─────────────────────────── */
-  .glass-card {
-    background-color: rgba(19, 13, 15, 0.72);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(140, 116, 110, 0.18);
-    transition: all 0.35s ease;
-  }
-
-  .glass-card:hover {
-    border-color: var(--card-border-hover);
-    box-shadow: var(--card-shadow-hover);
+  .status-badge {
+    background-color: var(--surface);
+    border: 1px solid var(--border-hairline);
+    color: var(--text-secondary);
   }
 }
 
-/* ── Keyframes ──────────────────────────────────────────────── */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
   }
 }
