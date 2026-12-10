@@ -21,7 +21,7 @@ function Contact() {
           </div>
 
           <p className="text-zinc-300 text-[0.9375rem] sm:text-[1rem] leading-[1.6] text-center md:text-left">
-            Have a forward-deployed role, an autonomous AI workflow, or a business system to build? Reach out directly on WhatsApp or drop a message below.
+            Hiring for a remote AI / Full-Stack engineering role, or need help automating operations or taking an app to production? Reach out on WhatsApp or send a message.
           </p>
 
           {/* Quick Contact Links */}

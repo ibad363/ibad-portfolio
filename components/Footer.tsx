@@ -5,7 +5,7 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/[0.07] bg-[#070709]">
+    <footer className="border-t border-[#8C746E]/20 bg-[#0C0A0A]">
       <div className="px-[1.5rem] lg:px-[3rem] py-[1.5rem] flex flex-col sm:flex-row items-center justify-between gap-[1rem] mx-auto max-w-[76rem]">
 
         {/* Brand + Copyright */}

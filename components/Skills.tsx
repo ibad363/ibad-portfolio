@@ -5,13 +5,12 @@ import { RESUME_DATA } from "../app/data/resume-data";
 
 const CATEGORIES = [
   "All",
-  "AI & Agentic Systems",
-  "RAG & Context",
+  "AI & Agents",
   "Backend & APIs",
   "Databases",
   "Frontend",
   "Delivery",
-  "Soft Skills",
+  "Working Style",
 ] as const;
 
 export default function Skills() {
@@ -35,7 +34,7 @@ export default function Skills() {
         <h2 className="section-heading">Skills & Tooling</h2>
         <div className="w-[3rem] h-[0.1875rem] rounded-full section-divider mx-auto mt-[0.75rem]" />
         <p className="text-zinc-400 text-center max-w-[36rem] mx-auto text-[0.9375rem] sm:text-[1rem] leading-[1.6] mt-[0.75rem]">
-          Technologies and systems I leverage to build scalable backends, autonomous AI agents, and production web apps.
+          Core technologies and tools I use to ship production Next.js apps, backend APIs, and business workflow automations.
         </p>
       </div>
 

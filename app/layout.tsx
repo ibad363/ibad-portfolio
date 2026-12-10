@@ -19,19 +19,19 @@ const interBold = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.itsibad.tech"),
-  title: "Ibad Ur Rehman | Forward Deployed Engineer",
+  title: "Ibad Ur Rehman | AI & Full-Stack Engineer",
   description:
-    "Forward Deployed Engineer building practical software, autonomous AI agentic workflows, and RAG systems that automate operations and solve business bottlenecks.",
+    "I build AI Agents, Business Automations & Production Next.js Apps. Helping business owners automate operations safely and founders take AI prototypes to production.",
   keywords: [
     "Ibad Ur Rehman",
-    "Forward Deployed Engineer",
-    "AI Developer",
+    "AI Engineer",
+    "Full-Stack Engineer",
     "OpenAI Agents SDK",
     "RAG",
-    "Agentic Workflows",
+    "Workflow Automation",
     "FastAPI",
     "Next.js",
-    "Full-Stack Developer",
+    "TypeScript",
     "Karachi Pakistan",
   ],
   authors: [{ name: "Ibad Ur Rehman", url: "https://www.itsibad.tech" }],
@@ -40,16 +40,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://www.itsibad.tech",
-    title: "Ibad Ur Rehman | Forward Deployed Engineer",
+    title: "Ibad Ur Rehman | AI & Full-Stack Engineer",
     description:
-      "Building practical software & AI agents that automate real-world workflows.",
+      "I build AI Agents, Business Automations & Production Next.js Apps.",
     siteName: "Ibad Ur Rehman Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ibad Ur Rehman | Forward Deployed Engineer",
+    title: "Ibad Ur Rehman | AI & Full-Stack Engineer",
     description:
-      "Building practical software & AI agents that automate real-world workflows.",
+      "I build AI Agents, Business Automations & Production Next.js Apps.",
     creator: "@ibad363",
   },
   icons: {

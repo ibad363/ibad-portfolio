@@ -8,11 +8,12 @@ import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
     { label: "Home", href: "/" },
-    { label: "About", href: "/#about" },
+    { label: "Services", href: "/#services" },
+    { label: "Projects", href: "/#projects" },
     { label: "Experience", href: "/#experience" },
     { label: "Education", href: "/#education" },
     { label: "Skills", href: "/#skills" },
-    { label: "Projects", href: "/#projects" },
+    { label: "About", href: "/#about" },
     { label: "Contact", href: "/#contact" },
 ];
 
@@ -29,7 +30,7 @@ const Navbar = () => {
     return (
         <div
             className={`sticky top-0 z-50 transition-all duration-300 ${scrolled
-                    ? "bg-[#070709]/90 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_0.25rem_2rem_rgba(0,0,0,0.5)]"
+                    ? "bg-[#0C0A0A]/90 backdrop-blur-xl border-b border-[#8C746E]/20 shadow-[0_0.25rem_2rem_rgba(0,0,0,0.5)]"
                     : "bg-transparent border-b border-transparent"
                 }`}
         >
@@ -42,7 +43,7 @@ const Navbar = () => {
                 </Link>
 
                 {/* Desktop Nav */}
-                <nav className="hidden md:flex items-center gap-[0.25rem] lg:gap-[0.5rem]">
+                <nav className="hidden md:flex items-center gap-[0.125rem] lg:gap-[0.375rem]">
                     {NAV_ITEMS.map(({ label, href }) => (
                         <NavLink key={label} href={href} label={label} />
                     ))}
@@ -86,8 +87,8 @@ const Navbar = () => {
 
             {/* Mobile Menu */}
             <div
-                className={`md:hidden overflow-hidden transition-all duration-300 ${menuOpen ? "max-h-[24rem] opacity-100" : "max-h-0 opacity-0"
-                    } bg-[#070709]/95 backdrop-blur-xl border-b border-white/[0.08]`}
+                className={`md:hidden overflow-hidden transition-all duration-300 ${menuOpen ? "max-h-[28rem] opacity-100" : "max-h-0 opacity-0"
+                    } bg-[#0C0A0A]/95 backdrop-blur-xl border-b border-[#8C746E]/20`}
             >
                 <nav className="flex flex-col px-[1.5rem] py-[1rem] gap-[0.25rem]">
                     {NAV_ITEMS.map(({ label, href }) => (
@@ -131,10 +132,10 @@ function NavLink({ href, label }: { href: string; label: string }) {
     return (
         <Link
             href={href}
-            className="relative px-[0.625rem] lg:px-[0.75rem] py-[0.375rem] text-[0.8125rem] lg:text-[0.875rem] text-zinc-400 hover:text-white rounded-[0.5rem] hover:bg-white/5 transition-all duration-200 group"
+            className="relative px-[0.5rem] lg:px-[0.75rem] py-[0.375rem] text-[0.8125rem] lg:text-[0.875rem] text-zinc-400 hover:text-white rounded-[0.5rem] hover:bg-white/5 transition-all duration-200 group whitespace-nowrap"
         >
             {label}
-            <span className="absolute bottom-[0.25rem] left-[0.625rem] right-[0.625rem] h-[0.125rem] rounded-full section-divider scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
+            <span className="absolute bottom-[0.25rem] left-[0.5rem] right-[0.5rem] h-[0.125rem] rounded-full section-divider scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
         </Link>
     );
 }

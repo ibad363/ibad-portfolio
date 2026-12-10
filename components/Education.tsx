@@ -13,7 +13,7 @@ export function Education() {
         <div className="w-[3rem] h-[0.1875rem] rounded-full section-divider mx-auto mt-[0.75rem]" />
       </div>
 
-      <div className="grid gap-[1.5rem] sm:grid-cols-2 lg:grid-cols-3 max-w-[56rem] mx-auto">
+      <div className="grid gap-[1.5rem] sm:grid-cols-2 max-w-[48rem] mx-auto">
         {RESUME_DATA.education.map((edu) => (
           <div
             key={edu.school}
@@ -27,10 +27,10 @@ export function Education() {
               <MdSchool className="stat-icon-color text-[1.25rem]" />
             </div>
 
-            {/* Top accent line on hover */}
-            <div className="absolute top-0 inset-x-0 h-[0.125rem] rounded-t-[1rem]
-              section-divider scale-x-0 group-hover:scale-x-100
-              transition-transform duration-300 origin-left" />
+            {/* Top accent line on hover — clipped to rounded corners without clipping the icon badge */}
+            <div className="absolute top-0 inset-x-0 h-[1rem] overflow-hidden rounded-t-[1rem] pointer-events-none">
+              <div className="h-[0.125rem] w-full section-divider scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+            </div>
 
             <div className="pt-[0.5rem]">
               <h3 className="text-[1rem] font-semibold text-white mb-[0.5rem] group-hover:text-zinc-200 transition-colors duration-150">

@@ -16,7 +16,7 @@ export function Experience() {
         {RESUME_DATA.experience.map((exp) => (
           <div
             key={exp.company}
-            className="group relative glass-card flex flex-col md:flex-row gap-[1.25rem] p-[1.5rem] md:p-[2rem] rounded-[1rem]
+            className="group relative overflow-hidden glass-card flex flex-col md:flex-row gap-[1.25rem] p-[1.5rem] md:p-[2rem] rounded-[1rem]
               transition-all duration-200 hover:-translate-y-0.5"
           >
             {/* Top accent line on hover */}

@@ -3,50 +3,51 @@
 @tailwind utilities;
 
 /* ═════════════════════════════════════════════════════════════════
-   LOCKED THEME: TITANIUM LUXE MINIMALIST
-   Pure Jet Black • Platinum Silver • High-Contrast Monochrome
+   BRAND PALETTE: LINKEDIN & VIDEO IDENTITY
+   Base: #0C0A0A / #130D0F • Coral Accent: #F26446 • Red: #D5453D
+   Orange: #D9774B • Peach: #D29B81 • Chip: #1C1C22 • Text: #EDEAE8
    ═════════════════════════════════════════════════════════════════ */
 
 :root {
-  --bg-body: #000000;
-  --surface: #0a0a0c;
-  --surface-elevated: #121216;
-  --radial-1: rgba(255, 255, 255, 0.08);
-  --radial-2: rgba(200, 200, 225, 0.04);
+  --bg-body: #0C0A0A;
+  --surface: #130D0F;
+  --surface-elevated: #1C1C22;
+  --radial-1: rgba(87, 47, 40, 0.28);
+  --radial-2: rgba(36, 18, 17, 0.55);
 
-  --accent-from: #FFFFFF;
-  --accent-to: #A1A1AA;
-  --accent-gradient: linear-gradient(135deg, #FFFFFF 0%, #71717A 100%);
-  --accent-text-gradient: linear-gradient(135deg, #FFFFFF 0%, #D4D4D8 100%);
+  --accent-from: #D5453D;
+  --accent-to: #D9774B;
+  --accent-gradient: linear-gradient(135deg, #D5453D 0%, #F26446 55%, #D9774B 100%);
+  --accent-text-gradient: linear-gradient(135deg, #F26446 0%, #D29B81 100%);
 
-  --btn-gradient: linear-gradient(135deg, #FFFFFF 0%, #F4F4F5 100%);
-  --btn-gradient-hover: linear-gradient(135deg, #F4F4F5 0%, #E4E4E7 100%);
-  --btn-shadow: 0 4px 22px rgba(255, 255, 255, 0.2);
-  --btn-text: #000000;
+  --btn-gradient: linear-gradient(135deg, #D5453D 0%, #F26446 100%);
+  --btn-gradient-hover: linear-gradient(135deg, #F26446 0%, #D9774B 100%);
+  --btn-shadow: 0 4px 20px rgba(242, 100, 70, 0.26);
+  --btn-text: #FFFFFF;
 
-  --badge-bg: rgba(255, 255, 255, 0.08);
-  --badge-border: rgba(255, 255, 255, 0.22);
-  --badge-text: #F4F4F5;
+  --badge-bg: rgba(28, 28, 34, 0.9);
+  --badge-border: rgba(242, 100, 70, 0.35);
+  --badge-text: #D29B81;
 
-  --pill-bg: rgba(255, 255, 255, 0.05);
-  --pill-border: rgba(255, 255, 255, 0.15);
-  --pill-text: #E4E4E7;
+  --pill-bg: #1C1C22;
+  --pill-border: rgba(140, 116, 110, 0.28);
+  --pill-text: #EDEAE8;
 
-  --glow-1: rgba(255, 255, 255, 0.07);
-  --glow-2: rgba(160, 160, 180, 0.04);
+  --glow-1: rgba(213, 69, 61, 0.14);
+  --glow-2: rgba(217, 119, 75, 0.10);
 
-  --photo-glow: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(160, 160, 180, 0.12));
-  --photo-border: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(160, 160, 180, 0.3), transparent);
+  --photo-glow: linear-gradient(135deg, rgba(213, 69, 61, 0.32), rgba(217, 119, 75, 0.18));
+  --photo-border: linear-gradient(135deg, rgba(242, 100, 70, 0.75), rgba(217, 119, 75, 0.45), rgba(87, 47, 40, 0.25));
 
-  --card-border-hover: rgba(255, 255, 255, 0.4);
-  --card-shadow-hover: 0 8px 30px rgba(255, 255, 255, 0.1);
+  --card-border-hover: rgba(242, 100, 70, 0.42);
+  --card-shadow-hover: 0 8px 30px rgba(213, 69, 61, 0.12);
 
-  --stat-box-bg: rgba(255, 255, 255, 0.08);
-  --stat-box-border: rgba(255, 255, 255, 0.2);
-  --stat-box-color: #FFFFFF;
+  --stat-box-bg: rgba(87, 47, 40, 0.35);
+  --stat-box-border: rgba(242, 100, 70, 0.32);
+  --stat-box-color: #F26446;
 
-  --scrollbar-thumb: #222226;
-  --scrollbar-thumb-hover: #A1A1AA;
+  --scrollbar-thumb: #572F28;
+  --scrollbar-thumb-hover: #F26446;
 }
 
 @layer base {
@@ -56,7 +57,7 @@
 
   body {
     background-color: var(--bg-body);
-    color: #F8FAFC;
+    color: #EDEAE8;
     overflow-x: hidden;
     background-image:
       radial-gradient(ellipse 80% 50% at 50% -20%, var(--radial-1), transparent),
@@ -151,11 +152,11 @@
   .btn-primary:hover {
     background: var(--btn-gradient-hover);
     transform: translateY(-1px);
-    box-shadow: 0 8px 30px rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 30px rgba(242, 100, 70, 0.3);
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-gray-300 hover:border-white/40 hover:text-white hover:bg-white/5 transition-all duration-300 focus:outline-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#8C746E]/30 px-6 py-3 text-sm font-semibold text-[#EDEAE8]/85 hover:border-[#F26446]/50 hover:text-[#EDEAE8] hover:bg-[#1C1C22]/80 transition-all duration-300 focus:outline-none;
   }
 
   /* ── Theme Badges & Pills ───────────────── */
@@ -207,9 +208,9 @@
 
   /* ── Glass Card ─────────────────────────── */
   .glass-card {
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: rgba(19, 13, 15, 0.72);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(140, 116, 110, 0.18);
     transition: all 0.35s ease;
   }
 

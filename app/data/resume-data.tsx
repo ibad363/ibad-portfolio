@@ -1,11 +1,11 @@
 import { BsLinkedin, BsGithub, BsTwitterX, BsWhatsapp } from "react-icons/bs";
 import {
     FaReact,
-    FaGitAlt,
     FaNodeJs,
     FaBookReader,
     FaBrain,
     FaRobot,
+    FaProjectDiagram,
 } from "react-icons/fa";
 import {
     SiNextdotjs,
@@ -26,30 +26,72 @@ import { TbBrandGithub, TbTopologyStar3 } from "react-icons/tb";
 import { RiLightbulbFlashLine } from "react-icons/ri";
 import { BiMessageDetail } from "react-icons/bi";
 
+export interface ProjectItem {
+    title: string;
+    category: string;
+    problem: string;
+    built: string;
+    techStack: readonly string[];
+    liveUrl?: string;
+    githubUrl?: string;
+    /** Plug your 45s Loom or walkthrough video URL here when ready */
+    demoVideoUrl?: string;
+}
+
 export const RESUME_DATA = {
     name: "Ibad Ur Rehman",
-    role: "Forward Deployed Engineer",
-    tagline: "Building Practical Software & AI Agents That Automate Real-World Workflows",
+    role: "AI & Full-Stack Engineer",
+    heroHeadline: "I build AI Agents, Business Automations & Production Next.js Apps.",
+    heroSubline:
+        "Helping business owners automate operations safely and founders take AI prototypes and vibe-coded apps from demo to production.",
+    heroAvailability:
+        "Available for remote engineering roles & select freelance builds.",
     location: "Karachi, Pakistan",
     locationLink: "https://www.google.com/maps/place/Karachi",
-    phone: "0317-1289624",
-    whatsappUrl: "https://wa.me/923171289624",
+    phone: "0315-8925202",
+    whatsappUrl: "https://wa.me/923158925202",
     portfolioUrl: "https://www.itsibad.tech",
     resumeUrl: "https://drive.google.com/file/d/1AJSq9SdfkgdcT2lVPHLKRu5Ljfm6FApg/view?usp=sharing",
     resumePath: "https://drive.google.com/file/d/1AJSq9SdfkgdcT2lVPHLKRu5Ljfm6FApg/view?usp=sharing",
     profilePicPath: "/assets/ibad.png",
     summary:
-        "Forward Deployed Engineer specializing in turning business bottlenecks into production software, autonomous AI agent workflows, and practical automations. Combines hands-on software engineering with real-world business operations experience to bridge business needs with technical execution, adopting cutting-edge AI tools to deliver measurable results.",
+        "Full-Stack and AI Engineer building production Next.js applications, FastAPI backends, and practical business workflow automations.",
     about: [
-        "Outcome-Driven Engineering: I focus on delivering tangible business results rather than just writing code. Combining hands-on full-stack development with real-world operational experience, I bridge the gap between business bottlenecks and practical software solutions.",
-        "Rapid AI Adoption & Applied Systems: The AI ecosystem evolves rapidly, and my core strength is quick learning and hands-on adaptation. I build and deploy production-ready LLM applications, context-aware RAG pipelines, and autonomous agentic workflows using OpenAI Agents SDK, Claude Code, and Antigravity to automate multi-step processes.",
-        "Operational Roots & Business Mindset: With a background in commerce and hands-on experience in business data, customer support, and administrative workflows, I approach architecture with deep user empathy, measurable business impact, and practical usability.",
-        "Continuous Growth & Forward Deployment: Currently pursuing my BSCS at Virtual University of Pakistan and advancing in Agentic AI with the Governor Sindh IT Initiative (GIAIC). Always open to forward-deployed engineering, remote, and high-impact opportunities."
+        "Practical Engineering: I build software that solves day-to-day business problems—whether that means shipping a custom Next.js web app, automating repetitive support and operations workflows, or maintaining reliable backend APIs.",
+        "From Prototype to Production: Many founders move fast with Cursor, Lovable, Bolt, or v0 to validate an idea, then hit walls with authentication, database design, security, or deployment. I help turn early prototypes into structured, production-ready applications.",
+        "Operations Experience: Alongside client and self-directed software engineering since Feb 2024, my work in business operations at SW Solutions taught me how real teams handle spreadsheets, customer support, and data verification—so the tools I build fit how people actually work.",
+        "Education & Growth: Currently pursuing a BSCS at Virtual University of Pakistan while advancing through the Applied Agentic AI engineering track at GIAIC."
+    ],
+    services: [
+        {
+            id: "ai-automation",
+            title: "AI Agents & Workflow Automation",
+            description:
+                "Connecting email, WhatsApp, CRMs, and internal docs using OpenAI Agents SDK, FastAPI, n8n, and RAG so teams handle customer inquiries and repetitive data work safely without manual copy-pasting.",
+            deliverables: [
+                "Multi-channel support & routing agents (Gmail, WhatsApp, Web Forms)",
+                "Document-grounded RAG pipelines with PostgreSQL & pgvector",
+                "Workflow integrations via FastAPI, REST APIs, and n8n",
+            ],
+            tags: ["OpenAI Agents SDK", "FastAPI", "n8n", "RAG", "pgvector", "Kafka"],
+        },
+        {
+            id: "vibe-to-prod",
+            title: "Vibe-Code to Production & Next.js SaaS",
+            description:
+                "Taking Cursor, Lovable, Bolt, or v0 prototypes and fixing authentication, security, database architecture, and scaling for real users—or building clean Next.js SaaS apps from scratch.",
+            deliverables: [
+                "Clean up AI-generated codebases into maintainable TypeScript & Next.js",
+                "Proper database schemas, role-based access, and auth hardening",
+                "Production APIs, admin dashboards, and reliable Vercel/cloud deployment",
+            ],
+            tags: ["Next.js", "TypeScript", "PostgreSQL", "MongoDB", "Auth & Security", "Sanity CMS"],
+        },
     ],
     contact: {
         email: "hafizibadurrehman363@gmail.com",
-        phone: "0317-1289624",
-        whatsapp: "https://wa.me/923171289624",
+        phone: "0315-8925202",
+        whatsapp: "https://wa.me/923158925202",
         social: [
             {
                 name: "LinkedIn",
@@ -63,7 +105,7 @@ export const RESUME_DATA = {
             },
             {
                 name: "WhatsApp",
-                url: "https://wa.me/923171289624",
+                url: "https://wa.me/923158925202",
                 icon: BsWhatsapp,
             },
             {
@@ -75,63 +117,49 @@ export const RESUME_DATA = {
     },
     experience: [
         {
-            company: "SW Solutions",
-            role: "Management & Operations Associate",
-            start: "July 2025",
-            end: "November 2026 (16 Months)",
-            description: [
-                "Managed data entry, spreadsheets, and automated data verification workflows across operations.",
-                "Supported daily business operations, administrative workflows, and organizational process improvements.",
-                "Automated repetitive spreadsheet-checking tasks to eliminate manual errors and reduce operational overhead.",
-                "Assisted with customer support operations, recruitment coordination, job postings, and interview scheduling.",
-                "Handled basic social media management and marketing content creation using Canva."
-            ]
-        },
-        {
             company: "Self-Directed & Client Projects",
             role: "Full-Stack Developer",
             start: "Feb 2024",
-            end: "Present (~3 Years)",
+            end: "Present",
             description: [
-                "Delivered full-stack and frontend applications for commercial clients, hackathons, and personal initiatives.",
-                "Built agentic AI features (RAG, multi-channel orchestration, natural-language interfaces) using OpenAI Agents SDK and pgvector.",
-                "Designed high-performance backend APIs and administrative dashboards for real-world production use cases.",
-                "Followed spec-driven development and clean modular architecture practices across all deliverables."
+                "Built and deployed production web and desktop applications for clients, including e-commerce storefronts, solar load calculators, and POS/inventory systems.",
+                "Implemented RAG search and multi-channel AI agent workflows using OpenAI Agents SDK, FastAPI, PostgreSQL/pgvector, and Kafka.",
+                "Designed backend APIs, MongoDB/PostgreSQL schemas, and admin dashboards with TypeScript, Next.js, and Node.js."
+            ]
+        },
+        {
+            company: "SW Solutions",
+            role: "Management & Operations Associate",
+            start: "July 2025",
+            end: "Nov 2026",
+            description: [
+                "Automated repetitive spreadsheet-checking tasks to reduce manual errors during daily data verification.",
+                "Managed business data entry, operational records, and cross-team administrative workflows.",
+                "Supported customer support operations and assisted with recruitment coordination and interview scheduling."
             ]
         }
     ],
     education: [
         {
-            school: "Virtual University of Pakistan (VU)",
-            degree: "BSCS (Bachelor in Computer Science)",
-            start: "2025",
+            school: "GIAIC — Governor Sindh IT Initiative",
+            degree: "Certified Cloud Native Applied Agentic AI Engineer",
+            start: "2024",
             end: "Ongoing",
         },
         {
-            school: "Govt. Degree College, Gulshan-e-Iqbal Block 7, Karachi",
-            degree: "Intermediate in Commerce",
-            start: "2022",
-            end: "2024",
-        },
-        {
-            school: "Governor Sindh IT Initiative (GIAIC)",
-            degree: "Certified Cloud Native Applied Agentic AI Engineer",
-            start: "2024",
+            school: "Virtual University of Pakistan",
+            degree: "BSCS (Bachelor in Computer Science)",
+            start: "2025",
             end: "Ongoing",
         },
     ],
     skills: [
         // AI & Agentic Systems
-        { name: "LLMs & Agents", category: "AI & Agentic Systems", icon: <FaRobot className="text-indigo-400 text-3xl" /> },
-        { name: "OpenAI Agents SDK", category: "AI & Agentic Systems", icon: <SiOpenai className="text-white text-3xl" /> },
-        { name: "Agentic Workflows", category: "AI & Agentic Systems", icon: <TbTopologyStar3 className="text-violet-400 text-3xl" /> },
-        { name: "Multi-Step Planning", category: "AI & Agentic Systems", icon: <FaBrain className="text-pink-400 text-3xl" /> },
-        { name: "Claude Code", category: "AI & Agentic Systems", icon: <SiOpenai className="text-amber-400 text-3xl" /> },
-        { name: "Antigravity", category: "AI & Agentic Systems", icon: <RiLightbulbFlashLine className="text-sky-400 text-3xl" /> },
-
-        // RAG & Context Engineering
-        { name: "RAG Systems", category: "RAG & Context", icon: <FaBrain className="text-purple-400 text-3xl" /> },
-        { name: "Context Grounding", category: "RAG & Context", icon: <TbTopologyStar3 className="text-emerald-400 text-3xl" /> },
+        { name: "OpenAI Agents SDK", category: "AI & Agents", icon: <SiOpenai className="text-white text-3xl" /> },
+        { name: "AI Agents", category: "AI & Agents", icon: <FaRobot className="text-zinc-200 text-3xl" /> },
+        { name: "n8n Automation", category: "AI & Agents", icon: <FaProjectDiagram className="text-orange-400 text-3xl" /> },
+        { name: "RAG & pgvector", category: "AI & Agents", icon: <FaBrain className="text-purple-400 text-3xl" /> },
+        { name: "Context Grounding", category: "AI & Agents", icon: <TbTopologyStar3 className="text-emerald-400 text-3xl" /> },
 
         // Backend & APIs
         { name: "Python", category: "Backend & APIs", icon: <SiPython className="text-yellow-400 text-3xl" /> },
@@ -141,8 +169,8 @@ export const RESUME_DATA = {
         { name: "Kafka", category: "Backend & APIs", icon: <SiApachekafka className="text-red-400 text-3xl" /> },
 
         // Databases
-        { name: "MongoDB", category: "Databases", icon: <SiMongodb className="text-green-500 text-3xl" /> },
         { name: "PostgreSQL", category: "Databases", icon: <SiPostgresql className="text-blue-400 text-3xl" /> },
+        { name: "MongoDB", category: "Databases", icon: <SiMongodb className="text-green-500 text-3xl" /> },
 
         // Frontend
         { name: "Next.js", category: "Frontend", icon: <SiNextdotjs className="text-white text-3xl" /> },
@@ -152,200 +180,120 @@ export const RESUME_DATA = {
 
         // Delivery & Tools
         { name: "Git & GitHub", category: "Delivery", icon: <TbBrandGithub className="text-white text-3xl" /> },
+        { name: "Sanity CMS", category: "Delivery", icon: <SiSanity className="text-red-500 text-3xl" /> },
         { name: "Postman", category: "Delivery", icon: <SiPostman className="text-orange-500 text-3xl" /> },
         { name: "Vercel", category: "Delivery", icon: <SiVercel className="text-white text-3xl" /> },
-        { name: "Sanity CMS", category: "Delivery", icon: <SiSanity className="text-red-500 text-3xl" /> },
 
         // Soft Skills
-        { name: "Problem Solving", category: "Soft Skills", icon: <RiLightbulbFlashLine className="text-yellow-300 text-3xl" /> },
-        { name: "Communication", category: "Soft Skills", icon: <BiMessageDetail className="text-indigo-400 text-3xl" /> },
-        { name: "Self Learning", category: "Soft Skills", icon: <FaBookReader className="text-sky-300 text-3xl" /> },
+        { name: "Problem Solving", category: "Working Style", icon: <RiLightbulbFlashLine className="text-yellow-300 text-3xl" /> },
+        { name: "Communication", category: "Working Style", icon: <BiMessageDetail className="text-indigo-400 text-3xl" /> },
+        { name: "Self Learning", category: "Working Style", icon: <FaBookReader className="text-sky-300 text-3xl" /> },
     ],
     projects: [
         {
-            title: "Zeeshan & Brothers – Business Management System (BMS)",
+            title: "TaskVault CRM (Digital FTE Factory)",
+            category: "Multi-Channel AI System",
+            problem:
+                "Support teams lose time manually triaging and answering repetitive SaaS inquiries across separate email, WhatsApp, and web channels.",
+            built:
+                "Built a multi-channel AI support agent handling Gmail, WhatsApp, and web forms with semantic doc retrieval in PostgreSQL + pgvector and Kafka event routing.",
             techStack: [
-                "Client Project",
-                "Desktop App",
-                "POS",
-                "Inventory Management",
-                "Cloud Sync",
-            ],
-            description:
-                "Developed a custom desktop-based Business Management System (BMS) with point-of-sale (POS), real-time inventory tracking, sales analytics, and optional cloud synchronization to streamline client retail operations.",
-            link: "https://github.com/muhammadarsalan0211/zeeshan-bms-releases/releases/tag/v1.0.13",
-            featured: true,
-        },
-        {
-            title: "TaskVault CRM (Digital FTE Factory) — Multi-Channel AI Support Agent",
-            techStack: [
-                "Hackathon Project",
                 "OpenAI Agents SDK",
                 "FastAPI",
-                "pgvector",
+                "PostgreSQL / pgvector",
                 "Kafka",
+                "Python",
             ],
-            description:
-                "Built an autonomous multi-channel customer support agent (Gmail, WhatsApp, web forms) for a SaaS platform using OpenAI Agents SDK, FastAPI, PostgreSQL with pgvector for semantic context retrieval, and Kafka for asynchronous message routing across channels.",
-            link: "https://github.com/ibad363/TaskVault-CRM-Multi-Channel-AI-Customer-Support-Agent",
-            featured: true,
+            githubUrl: "https://github.com/ibad363/TaskVault-CRM-Multi-Channel-AI-Customer-Support-Agent",
+            liveUrl: "",
+            demoVideoUrl: "", // Plug in 45s Loom video URL here
         },
         {
-            title: "Aura Task — AI-Powered Todo Application",
+            title: "Solar Load Calculator & Recommendation System",
+            category: "Live Client Web App",
+            problem:
+                "Customers and sales staff needed an accurate way to calculate household appliance loads and match them to available solar stock.",
+            built:
+                "Built a live client platform that calculates total power load from appliance inputs, recommends compatible in-stock systems, and includes an Admin Panel for inventory.",
             techStack: [
-                "Full-Stack Project",
+                "Next.js",
+                "TypeScript",
+                "Tailwind CSS",
+                "Node.js",
+                "Admin Panel",
+            ],
+            liveUrl: "https://zeeshanandbrothers.vercel.app/",
+            githubUrl: "",
+            demoVideoUrl: "", // Plug in 45s Loom video URL here
+        },
+        {
+            title: "Aura One",
+            category: "Live Client E-Commerce",
+            problem:
+                "A consumer electronics brand needed a fast storefront where team members could manage products and content without touching code.",
+            built:
+                "Built and shipped a live Next.js e-commerce platform paired with Sanity CMS for product catalog updates and responsive shopping flows.",
+            techStack: [
+                "Next.js",
+                "Tailwind CSS",
+                "Sanity CMS",
+                "TypeScript",
+            ],
+            liveUrl: "https://auraone.pk/",
+            githubUrl: "",
+            demoVideoUrl: "", // Plug in 45s Loom video URL here
+        },
+        {
+            title: "Zeeshan & Brothers BMS",
+            category: "Client Desktop System",
+            problem:
+                "A retail business needed fast POS billing, inventory tracking, and sales reporting that remained reliable even with unstable internet.",
+            built:
+                "Built a custom desktop Business Management System supporting POS checkout, inventory tracking, sales analytics, and optional cloud synchronization.",
+            techStack: [
+                "Desktop App",
+                "POS",
+                "Inventory Tracking",
+                "Sales Analytics",
+                "Cloud Sync",
+            ],
+            githubUrl: "https://github.com/muhammadarsalan0211/zeeshan-bms-releases/releases/tag/v1.0.13",
+            liveUrl: "",
+            demoVideoUrl: "", // Plug in 45s Loom video URL here
+        },
+        {
+            title: "Aura Task",
+            category: "AI Full-Stack App",
+            problem:
+                "Standard todo tools require manual forms for every create, edit, and filter action during fast-paced daily planning.",
+            built:
+                "Built a full-stack task app supporting natural language CRUD operations through OpenAI Agents SDK and MCP Tools backed by MongoDB.",
+            techStack: [
                 "Next.js",
                 "MongoDB",
                 "OpenAI Agents SDK",
                 "MCP Tools",
             ],
-            description:
-                "A full-stack task management application enhanced with autonomous AI capabilities. Features natural language command processing via OpenAI Agents SDK and MCP tools to intelligently interpret user prompts and perform CRUD operations seamlessly.",
-            link: "https://aurataskbyibad.vercel.app/",
-            featured: true,
-        },
-        {
-            title: "Aura One — E-Commerce Platform",
-            techStack: [
-                "Client Live Project",
-                "Next.js",
-                "Tailwind CSS",
-                "Sanity CMS",
-            ],
-            description:
-                "A production-ready e-commerce platform for a consumer electronics brand, built with Next.js and Sanity CMS, focused on performance, responsive design, and an intuitive shopping experience.",
-            link: "https://auraone.pk/",
-            featured: true,
-        },
-        {
-            title: "Solar Load Calculator & Recommendation System",
-            techStack: [
-                "Client Live Project",
-                "Next.js",
-                "Tailwind CSS",
-                "Node.js",
-                "Admin Panel",
-            ],
-            description:
-                "A full-stack solar energy platform that allows users to calculate domestic power load based on appliance usage and intelligently recommends suitable solar products from inventory, backed by an admin dashboard for inventory management.",
-            link: "https://zeeshanandbrothers.vercel.app/",
-            featured: true,
+            liveUrl: "https://aurataskbyibad.vercel.app/",
+            githubUrl: "",
+            demoVideoUrl: "", // Plug in 45s Loom video URL here
         },
         {
             title: "Physical AI & Humanoid Robotics (AI Book)",
+            category: "RAG & Docs Platform",
+            problem:
+                "Learners reading long-form robotics documentation struggle to quickly locate answers across multi-chapter technical material.",
+            built:
+                "Built an interactive Docusaurus educational book enhanced with a RAG-powered Q&A chatbot using the OpenAI Agents SDK.",
             techStack: [
-                "Hackathon Project",
                 "Docusaurus",
                 "OpenAI Agents SDK",
                 "RAG",
-                "SpecKitPlus",
-            ],
-            description:
-                "An AI-generated and spec-driven educational book on Physical AI and Humanoid Robotics, built using Docusaurus and enhanced with a RAG-powered chatbot using OpenAI Agents SDK.",
-            link: "https://ibad363.github.io/ai-book-new/",
-            featured: true,
-        },
-        {
-            title: "Full-Stack Weather AI Agent",
-            techStack: [
-                "Next.js",
-                "Python",
-                "OpenAI Agents SDK",
-                "Weather API",
-            ],
-            description:
-                "A full-stack AI-powered weather assistant that fetches real-time weather data using external APIs and processes queries through an intelligent agent built with OpenAI Agents SDK.",
-            link: "https://github.com/ibad363/AI-Agents-Projects/tree/main/01_fullstack_weather_agent",
-            featured: false,
-        },
-        {
-            title: "Furniro (Furniture Store)",
-            techStack: [
-                "Practice Project",
-                "Next.js",
-                "Tailwind CSS",
-                "Sanity CMS",
-            ],
-            description:
-                "A sleek and responsive furniture e-commerce site powered by Next.js and Sanity CMS, with dynamic content management and modern UI using Tailwind CSS.",
-            link: "https://elegant-interiors.vercel.app",
-            featured: false,
-        },
-        {
-            title: "Dev Sphere (Developer Blog)",
-            techStack: [
-                "Practice Project",
-                "Next.js",
-                "Tailwind CSS",
-                "Sanity CMS",
-            ],
-            description:
-                "A dynamic blog application built with Next.js and Sanity CMS, designed for developers to publish, manage, and explore technical articles effortlessly.",
-            link: "https://dev-sphere-ibad.vercel.app",
-            featured: false,
-        },
-        {
-            title: "Secure Data Encryption",
-            techStack: [
-                "Python Tool",
-                "Streamlit",
-                "Hashlib",
-                "Fernet",
-            ],
-            description:
-                "Encrypt and decrypt sensitive data securely using Python’s Hashlib and Fernet libraries in an interactive Streamlit UI.",
-            link: "https://secure-data-encryption-ibad.streamlit.app/",
-            featured: false,
-        },
-        {
-            title: "Data Sweeper",
-            techStack: [
-                "Data Utility",
-                "Python",
-                "Streamlit",
-                "Pandas",
-            ],
-            description:
-                "Transform files between CSV and Excel formats with built-in data cleaning and visualization features using Streamlit and Pandas.",
-            link: "https://github.com/ibad363/quarter-3-assignments/tree/main/00-growth-mindset",
-            featured: false,
-        },
-        {
-            title: "Unit Converter",
-            techStack: [
-                "Utility App",
-                "Python",
-                "Streamlit",
-            ],
-            description:
-                "Convert between different units (length, weight, temperature) with a clean and interactive Streamlit interface.",
-            link: "https://github.com/ibad363/quarter-3-assignments/tree/main/01-unit-convertor",
-            featured: false,
-        },
-        {
-            title: "Password Strength Meter",
-            techStack: [
-                "Utility App",
-                "Python",
-                "Streamlit",
-            ],
-            description:
-                "An interactive application to evaluate password strength using security metrics in a Streamlit UI.",
-            link: "https://github.com/ibad363/quarter-3-assignments/tree/main/02-password-strength-meter",
-            featured: false,
-        },
-        {
-            title: "E-Commerce Website UI Clone",
-            techStack: [
-                "Frontend",
-                "Next.js",
-                "Tailwind CSS",
                 "TypeScript",
             ],
-            description:
-                "A modern e-commerce UI clone built with Next.js and Tailwind CSS to practice responsive layouts and product components.",
-            link: "https://e-commerce-ibad.vercel.app",
-            featured: false,
+            liveUrl: "https://ibad363.github.io/ai-book-new/",
+            githubUrl: "",
+            demoVideoUrl: "", // Plug in 45s Loom video URL here
         },
-    ],
-} as const;
+    ] satisfies readonly ProjectItem[],
+};

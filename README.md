@@ -58,4 +58,4 @@ npm run start
 * **GitHub**: [@ibad363](https://github.com/ibad363)
 * **LinkedIn**: [in/ibad363](https://www.linkedin.com/in/ibad363)
 * **Email**: hafizibadurrehman363@gmail.com
-* **WhatsApp**: [+92 317 1289624](https://wa.me/923171289624)
+* **WhatsApp**: [+92 315 8925202](https://wa.me/923158925202)
